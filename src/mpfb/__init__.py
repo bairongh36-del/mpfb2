@@ -273,6 +273,8 @@ def unregister():
         cancel_active_install()
         from .ui.ai_headshot.operators.generate_headshot import clear_onnx_session_cache
         clear_onnx_session_cache()
+        from .ui.ai_headshot.operators.generate_hair import cancel_active_hair_download
+        cancel_active_hair_download()
     except Exception as e:
         _LOG.error("Could not remove the app handlers", e)
 

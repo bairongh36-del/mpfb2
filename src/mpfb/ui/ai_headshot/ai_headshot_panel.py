@@ -8,8 +8,10 @@ from .ai_headshot_properties import (
     AI_HEADSHOT_PROPERTIES,
     FLAME_MODEL_FILENAME,
     MICA_MODEL_FILENAME,
+    get_hair_model_status,
     get_models_status,
 )
+from .operators.generate_hair import is_downloading_hair_model
 from .operators.install_deps import get_deps_status, is_installing_deps
 
 _LOG = LogService.get_logger("ui.ai_headshot_panel")
@@ -33,6 +35,8 @@ class MPFB_PT_Ai_Headshot_Panel(Abstract_Panel):
         scene = context.scene
 
         models = get_models_status()
+        hair_model = get_hair_model_status()
+        downloading_hair = is_downloading_hair_model()
         deps = get_deps_status()
         installing = is_installing_deps()
         status_text = str(AI_HEADSHOT_PROPERTIES.get_value("status", "Listo", entity_reference=scene) or "Listo")
@@ -82,7 +86,28 @@ class MPFB_PT_Ai_Headshot_Panel(Abstract_Panel):
         AI_HEADSHOT_PROPERTIES.draw_property(scene, cfg_box, "identity_intensity", slider=True)
         AI_HEADSHOT_PROPERTIES.draw_property(scene, cfg_box, "smooth_iterations", slider=True)
         AI_HEADSHOT_PROPERTIES.draw_property(scene, cfg_box, "project_texture")
-        AI_HEADSHOT_PROPERTIES.draw_property(scene, cfg_box, "generate_hair")
+
+        hair_box = self.create_box(layout, "Cabello 3D (CPU)")
+        AI_HEADSHOT_PROPERTIES.draw_property(scene, hair_box, "generate_hair")
+        AI_HEADSHOT_PROPERTIES.draw_property(scene, hair_box, "hair_density", slider=True)
+        AI_HEADSHOT_PROPERTIES.draw_property(scene, hair_box, "hair_thickness", slider=True)
+        AI_HEADSHOT_PROPERTIES.draw_property(scene, hair_box, "hair_use_color_override")
+        if bool(AI_HEADSHOT_PROPERTIES.get_value("hair_use_color_override", False, entity_reference=scene)):
+            AI_HEADSHOT_PROPERTIES.draw_property(scene, hair_box, "hair_color_override")
+
+        if hair_model["ready"]:
+            hair_box.label(text="Modelo segmentador listo", icon='CHECKMARK')
+        elif downloading_hair:
+            hair_box.label(text="Descargando hair_segmenter.tflite...", icon='TIME')
+        else:
+            hair_box.label(text="Descarga automática en 1.er uso / respaldo activo", icon='INFO')
+
+        hair_row = hair_box.row()
+        hair_row.operator(
+            "mpfb.generate_hair",
+            text="Generar Cabello desde Foto",
+            icon='CURVES_DATA',
+        )
 
         if last_error or status_text != "Listo":
             st_box = self.create_box(layout, "Estado")
