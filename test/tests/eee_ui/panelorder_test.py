@@ -14,6 +14,7 @@ EXPECTED_PANEL_ORDER = {
     "MPFB_PT_Operations_Panel": 60,
     "MPFB_PT_Create_Panel": 70,
     "MPFB_PT_Hair_Editor_Panel": 80,
+    "MPFB_PT_Ai_Generator_Panel": 84,
     "MPFB_PT_Ai_Wrap_Panel": 85,
     "MPFB_PT_Ai_Outfit_Panel": 86,
     "MPFB_PT_Developer_Panel": 90,
