@@ -1,0 +1,9 @@
+{
+    "type": "int",
+    "name": "smooth_iterations",
+    "description": "Número de iteraciones del modificador Corrective Smooth (LENGTH_WEIGHTED) para evitar colapsos en dedos, labios y párpados",
+    "label": "Suavizado (Iteraciones)",
+    "default": 10,
+    "min": 0,
+    "max": 100
+}

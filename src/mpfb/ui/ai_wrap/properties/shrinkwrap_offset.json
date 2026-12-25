@@ -1,0 +1,9 @@
+{
+    "type": "float",
+    "name": "shrinkwrap_offset",
+    "description": "Desplazamiento sobre la superficie de la malla externa al aplicar el modificador Shrinkwrap",
+    "label": "Offset (Shrinkwrap)",
+    "default": 0.0,
+    "min": -0.1,
+    "max": 0.1
+}
