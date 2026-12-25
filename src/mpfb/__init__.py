@@ -267,6 +267,8 @@ def unregister():
         unregister_handlers()
         from .ui.haireditorpanel.operators.bake_hair_operator import abandon_pending_bakes
         abandon_pending_bakes()
+        from .ui.ai_generator.operators.generate_3d import cancel_active_generation
+        cancel_active_generation()
     except Exception as e:
         _LOG.error("Could not remove the app handlers", e)
 

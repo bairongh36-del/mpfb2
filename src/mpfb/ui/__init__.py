@@ -32,6 +32,7 @@ if SystemService.is_blender_version_at_least():
     from .presets import *
     from .apply_assets import *
     from .haireditorpanel import *
+    from .ai_generator import *
     from .ai_wrap import *
     from .ai_outfit import *
     from .operations import *
@@ -65,6 +66,7 @@ if SystemService.is_blender_version_at_least():
         "MPFB_PT_Operations_Panel",
         "MPFB_PT_Developer_Panel",
         "MPFB_PT_Hair_Editor_Panel",
+        "MPFB_PT_Ai_Generator_Panel",
         "MPFB_PT_Ai_Wrap_Panel",
         "MPFB_PT_Ai_Outfit_Panel",
         "MPFB_PT_Ai_Panel",
