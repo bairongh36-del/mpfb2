@@ -269,6 +269,10 @@ def unregister():
         abandon_pending_bakes()
         from .ui.ai_generator.operators.generate_3d import cancel_active_generation
         cancel_active_generation()
+        from .ui.ai_headshot.operators.install_deps import cancel_active_install
+        cancel_active_install()
+        from .ui.ai_headshot.operators.generate_headshot import clear_onnx_session_cache
+        clear_onnx_session_cache()
     except Exception as e:
         _LOG.error("Could not remove the app handlers", e)
 

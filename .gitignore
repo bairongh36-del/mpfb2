@@ -153,3 +153,6 @@ reports
 # Transient notes
 efforts/
 
+# AI Headshot binary model weights
+*.onnx
+*.npz
