@@ -1,0 +1,9 @@
+{
+    "type": "float",
+    "name": "surface_offset",
+    "description": "Margen de separación exterior sobre el basemesh de MPFB 2 usando Shrinkwrap (OUTSIDE_SURFACE) para evitar penetraciones iniciales",
+    "label": "Offset de Separación",
+    "default": 0.002,
+    "min": 0.0,
+    "max": 0.05
+}

@@ -1,0 +1,7 @@
+{
+    "type": "boolean",
+    "name": "enable_smart_mask",
+    "description": "Detecta los vértices de piel cubiertos por la prenda y añade un modificador MASK invertido en el basemesh para evitar penetraciones al animar",
+    "label": "Ocultar piel cubierta / Smart Mask",
+    "default": true
+}

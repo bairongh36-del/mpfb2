@@ -1,0 +1,9 @@
+{
+    "type": "float",
+    "name": "mask_threshold",
+    "description": "Distancia máxima en unidades del mundo para detectar piel cubierta por la prenda al generar la máscara inteligente",
+    "label": "Umbral de Ocultamiento",
+    "default": 0.015,
+    "min": 0.001,
+    "max": 0.1
+}

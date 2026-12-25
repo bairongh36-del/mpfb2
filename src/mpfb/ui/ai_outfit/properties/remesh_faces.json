@@ -1,0 +1,9 @@
+{
+    "type": "int",
+    "name": "remesh_faces",
+    "description": "Número objetivo de caras cuadrangulares para QuadriFlow Remesh (también guía la resolución del respaldo Voxel Remesh)",
+    "label": "Resolución de Caras (Quad)",
+    "default": 4000,
+    "min": 500,
+    "max": 50000
+}
