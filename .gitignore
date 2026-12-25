@@ -156,3 +156,4 @@ efforts/
 # AI Headshot binary model weights
 *.onnx
 *.npz
+*.tflite

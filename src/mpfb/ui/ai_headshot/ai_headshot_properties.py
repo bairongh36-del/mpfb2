@@ -3,7 +3,14 @@
 import os
 
 import bpy
-from bpy.props import BoolProperty, EnumProperty, FloatProperty, IntProperty, StringProperty
+from bpy.props import (
+    BoolProperty,
+    EnumProperty,
+    FloatProperty,
+    FloatVectorProperty,
+    IntProperty,
+    StringProperty,
+)
 
 from ...services import LogService
 
@@ -14,6 +21,10 @@ PREFIX = "MPFB_AIH_"
 MODELS_DIR = os.path.join(os.path.dirname(__file__), "models")
 MICA_MODEL_FILENAME = "mica.onnx"
 FLAME_MODEL_FILENAME = "flame_model.npz"
+
+HAIR_CACHE_DIR = os.path.join(MODELS_DIR, "cache")
+HAIR_SEGMENTER_FILENAME = "hair_segmenter.tflite"
+HAIR_SEGMENTER_PATH = os.path.join(HAIR_CACHE_DIR, HAIR_SEGMENTER_FILENAME)
 
 _ENGINE_ITEMS = [
     (
@@ -44,6 +55,15 @@ def get_models_status():
         "has_mica": has_mica,
         "has_flame": has_flame,
         "ready": has_mica and has_flame,
+    }
+
+
+def get_hair_model_status():
+    """Inspecciona la caché local models/cache/ para el modelo ligero hair_segmenter.tflite."""
+    return {
+        "cache_dir": HAIR_CACHE_DIR,
+        "model_path": HAIR_SEGMENTER_PATH,
+        "ready": os.path.isfile(HAIR_SEGMENTER_PATH),
     }
 
 
@@ -96,9 +116,39 @@ class _AiHeadshotProperties:
                 default=True,
             ),
             "generate_hair": BoolProperty(
-                name="Generar Cabello 3D",
-                description="Genera un casquete de cabello 3D básico muestreado del color superior de la foto",
+                name="Generar Cabello 3D Automático",
+                description="Genera casquete y mechones 3D procedurales desde la foto al ejecutar el Headshot",
                 default=False,
+            ),
+            "hair_density": IntProperty(
+                name="Densidad de Mechones",
+                description="Número de mechones 3D procedurales sobre el cráneo",
+                default=60,
+                min=20,
+                max=120,
+            ),
+            "hair_thickness": FloatProperty(
+                name="Grosor de Mechón",
+                description="Grosor base (bevel_depth en metros) de los mechones 3D",
+                default=0.012,
+                min=0.003,
+                max=0.030,
+                precision=4,
+                step=0.1,
+            ),
+            "hair_use_color_override": BoolProperty(
+                name="Sobrescribir Color",
+                description="Usa un color personalizado en lugar del color extraído de la fotografía",
+                default=False,
+            ),
+            "hair_color_override": FloatVectorProperty(
+                name="Color de Cabello",
+                description="Color personalizado opcional para el cabello 3D",
+                subtype='COLOR',
+                size=3,
+                min=0.0,
+                max=1.0,
+                default=(0.12, 0.08, 0.05),
             ),
             "status": StringProperty(
                 name="Estado",

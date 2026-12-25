@@ -916,19 +916,42 @@ class MPFB_OT_GenerateHeadshotOperator(MpfbOperator):
                 basemesh, image_path, skin_rgb, project_texture, head_info
             )
 
-            hair_obj = None
-            if generate_hair:
-                hair_obj = _generate_basic_3d_hair(context, basemesh, hair_rgb, head_info)
-
             rig_refitted = _refit_rig_if_present(context, basemesh, self)
+
+            hair_result = None
+            if generate_hair:
+                from .generate_hair import generate_3d_hair_from_photo
+
+                hair_density = int(AI_HEADSHOT_PROPERTIES.get_value("hair_density", 60, entity_reference=scene))
+                hair_thickness = float(AI_HEADSHOT_PROPERTIES.get_value("hair_thickness", 0.012, entity_reference=scene))
+                hair_use_override = bool(
+                    AI_HEADSHOT_PROPERTIES.get_value("hair_use_color_override", False, entity_reference=scene)
+                )
+                hair_color_override = AI_HEADSHOT_PROPERTIES.get_value(
+                    "hair_color_override", (0.12, 0.08, 0.05), entity_reference=scene
+                )
+                AI_HEADSHOT_PROPERTIES.set_value("status", "Generando cabello 3D (CPU)...", entity_reference=scene)
+                hair_result = generate_3d_hair_from_photo(
+                    context=context,
+                    basemesh=basemesh,
+                    image_path=image_path,
+                    strand_count=hair_density,
+                    strand_thickness=hair_thickness,
+                    use_color_override=hair_use_override,
+                    color_override=hair_color_override,
+                    img_bgr=img_bgr,
+                    landmarks_px=landmarks_px,
+                    head_info=head_info,
+                    scene=scene,
+                )
 
             summary = f"Headshot 3D completado ({engine})"
             if projected:
                 summary += " | textura proyectada"
-            if hair_obj is not None:
-                summary += " | cabello 3D creado"
             if rig_refitted:
                 summary += " | rig reajustado"
+            if hair_result is not None and hair_result.get("strands_obj") is not None:
+                summary += f" | cabello 3D ({hair_result['analysis']['length_label']})"
 
             AI_HEADSHOT_PROPERTIES.set_value("status", summary, entity_reference=scene)
             self.report({'INFO'}, summary)
