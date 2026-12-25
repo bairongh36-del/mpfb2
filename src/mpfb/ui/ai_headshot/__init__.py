@@ -17,4 +17,5 @@ __all__ = [
     "MPFB_OT_InstallHeadshotDepsOperator",
     "MPFB_OT_OpenHeadshotModelsFolderOperator",
     "MPFB_OT_GenerateHeadshotOperator",
+    "MPFB_OT_VerifyHeadshotModelsOperator",
 ]

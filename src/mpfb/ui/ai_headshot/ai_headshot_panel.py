@@ -52,8 +52,16 @@ class MPFB_PT_Ai_Headshot_Panel(Abstract_Panel):
             if not models["has_flame"]:
                 warn_box.label(text=f"• {FLAME_MODEL_FILENAME}")
             warn_box.label(text="Colócalos en src/mpfb/ui/ai_headshot/models/")
+            warn_box.label(text="Generar en terminal:", icon='CONSOLE')
+            warn_box.label(text="python tools/prepare_mica/build_models.py --flame-pkl <ruta>")
 
-        engine_box.operator(
+        btn_col = engine_box.column(align=True)
+        btn_col.operator(
+            "mpfb.verify_headshot_models",
+            text="Verificar Modelos",
+            icon='CHECKMARK',
+        )
+        btn_col.operator(
             "mpfb.open_headshot_models_folder",
             text="Abrir carpeta de modelos",
             icon='FILE_FOLDER',

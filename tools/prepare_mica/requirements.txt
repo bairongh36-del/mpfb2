@@ -1,0 +1,12 @@
+# Dependencias mínimas para preparar mica.onnx (INT8 CPU) y flame_model.npz
+# Uso recomendado:
+#   pip install -r tools/prepare_mica/requirements.txt
+# (Si en Linux prefieres forzar el índice CPU de PyTorch primero:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+onnx
+onnxruntime
+numpy
+yacs
+scikit-image

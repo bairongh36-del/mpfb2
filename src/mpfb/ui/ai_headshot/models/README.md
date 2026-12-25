@@ -13,4 +13,15 @@ Coloca en esta carpeta los siguientes archivos de modelo para habilitar el motor
      - `shapedirs`: `(5023, 3, 300+)` (`float32`), direcciones de forma (PCA) de identidad.
      - `faces` (o `f`): `(9976, 3)` (`int32`), índices de triángulos de la malla FLAME.
 
-> **Nota:** Esta carpeta no incluye pesos de modelo preinstalados. Sin estos archivos, puedes seguir usando el motor de respaldo **MediaPipe Rápido** dentro del panel **AI Headshot CPU**.
+## Generación automática de modelos (fuera de Blender)
+
+Puedes generar `mica.onnx` (cuantizado INT8 para CPU) y `flame_model.npz` desde terminal usando el script incluido en el repositorio:
+
+```bash
+pip install -r tools/prepare_mica/requirements.txt
+python tools/prepare_mica/build_models.py --flame-pkl <ruta_a_generic_model.pkl>
+```
+
+Una vez copiados ambos archivos en esta carpeta, abre el panel **AI Headshot CPU** en Blender y pulsa **Verificar Modelos** para validar las dimensiones de entrada/salida.
+
+> **Nota:** Esta carpeta no incluye pesos de modelo preinstalados (los archivos `*.onnx` y `*.npz` están excluidos de Git). Sin estos archivos, puedes seguir usando el motor de respaldo **MediaPipe Rápido** dentro del panel **AI Headshot CPU**.
