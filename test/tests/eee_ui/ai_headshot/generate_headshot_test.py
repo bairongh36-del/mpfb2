@@ -1,0 +1,50 @@
+"""Tests for AI Headshot CPU operators (deps installer, folder opener, headshot generator)."""
+
+import bpy
+from ... import dynamic_import, ObjectService
+from .._helpers import MockOperatorBase, HumanFixture
+
+deps_mod = dynamic_import("mpfb.ui.ai_headshot.operators.install_deps")
+headshot_mod = dynamic_import("mpfb.ui.ai_headshot.operators.generate_headshot")
+props_mod = dynamic_import("mpfb.ui.ai_headshot.ai_headshot_properties")
+
+AI_HEADSHOT_PROPERTIES = props_mod.AI_HEADSHOT_PROPERTIES
+MPFB_OT_InstallHeadshotDepsOperator = deps_mod.MPFB_OT_InstallHeadshotDepsOperator
+MPFB_OT_OpenHeadshotModelsFolderOperator = deps_mod.MPFB_OT_OpenHeadshotModelsFolderOperator
+MPFB_OT_GenerateHeadshotOperator = headshot_mod.MPFB_OT_GenerateHeadshotOperator
+
+
+def test_operators_are_registered():
+    assert bpy.ops.mpfb.install_headshot_deps is not None
+    assert bpy.ops.mpfb.open_headshot_models_folder is not None
+    assert bpy.ops.mpfb.generate_headshot is not None
+    assert MPFB_OT_InstallHeadshotDepsOperator is not None
+    assert MPFB_OT_OpenHeadshotModelsFolderOperator is not None
+    assert MPFB_OT_GenerateHeadshotOperator is not None
+
+
+def test_required_packages_are_cpu_only():
+    assert deps_mod.REQUIRED_PACKAGES == ("onnxruntime", "opencv-python-headless", "mediapipe")
+
+
+def test_poll_false_without_basemesh():
+    ObjectService.deselect_and_deactivate_all()
+    assert not MPFB_OT_GenerateHeadshotOperator.poll(bpy.context)
+
+
+def test_poll_true_with_basemesh():
+    with HumanFixture():
+        assert MPFB_OT_GenerateHeadshotOperator.poll(bpy.context)
+
+
+def test_missing_photo_returns_cancelled():
+    scene = bpy.context.scene
+    saved_path = AI_HEADSHOT_PROPERTIES.get_value("image_path", entity_reference=scene)
+    try:
+        with HumanFixture():
+            AI_HEADSHOT_PROPERTIES.set_value("image_path", "/nonexistent/face.jpg", entity_reference=scene)
+            mockself = MockOperatorBase()
+            result = MPFB_OT_GenerateHeadshotOperator.hardened_execute(mockself, bpy.context)
+            assert result == {'CANCELLED'}
+    finally:
+        AI_HEADSHOT_PROPERTIES.set_value("image_path", saved_path, entity_reference=scene)

@@ -35,6 +35,7 @@ if SystemService.is_blender_version_at_least():
     from .ai_generator import *
     from .ai_wrap import *
     from .ai_outfit import *
+    from .ai_headshot import *
     from .operations import *
     from .system import *
 
@@ -69,6 +70,7 @@ if SystemService.is_blender_version_at_least():
         "MPFB_PT_Ai_Generator_Panel",
         "MPFB_PT_Ai_Wrap_Panel",
         "MPFB_PT_Ai_Outfit_Panel",
+        "MPFB_PT_Ai_Headshot_Panel",
         "MPFB_PT_Ai_Panel",
         "UI_DUMMY_VALUE"
         ]
