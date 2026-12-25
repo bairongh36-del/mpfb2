@@ -1,0 +1,7 @@
+{
+    "type": "boolean",
+    "name": "enable_remesh",
+    "description": "Limpia triángulos desordenados de la prenda mediante retopología QuadriFlow (con respaldo Voxel Remesh) antes de transferir pesos",
+    "label": "Limpiar Topología / Remesh",
+    "default": false
+}
